@@ -30,8 +30,10 @@ if (cf) cf.addEventListener('submit', e => {
 });
 
 // ===== interactive robot arm (home page hero) =====
-(function () {
-  const c = document.getElementById('arm'); if (!c) return;
+// The 3D arm (arm3d.js) runs when available; this 2D version is the fallback.
+window.startArm2D = function () {
+  const c = document.getElementById('arm'); if (!c || c.dataset.ready) return;
+  c.dataset.ready = '2d';
   const x = c.getContext('2d'), hero = c.parentElement, hud = document.getElementById('hudxy');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W, H;
@@ -98,4 +100,9 @@ if (cf) cf.addEventListener('submit', e => {
     requestAnimationFrame(frame);
   }
   frame();
+};
+(function () {
+  const c = document.getElementById('arm'); if (!c) return;
+  if (!c.hasAttribute('data-3d')) window.startArm2D();
+  else setTimeout(() => { if (!c.dataset.ready) window.startArm2D(); }, 8000);  // 3D never loaded
 })();
