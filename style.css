@@ -209,3 +209,5 @@ footer a:hover{color:var(--accent)}
 
 /* hackathon photo: keep face + check in frame */
 img[src*="hackathon-win"]{object-position:50% 22%}
+img[src*="signbridge-demo"]{object-position:38% 50%}
+img[src*="innovation-panel"]{object-position:50% 30%}
