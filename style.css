@@ -215,3 +215,21 @@ img[src*="hackathon-win"]{object-position:50% 22%}
 img[src*="signbridge-demo"]{object-position:38% 50%}
 img[src*="innovation-panel"]{object-position:50% 30%}
 .hero .sub b{white-space:nowrap}
+/* interactive STL viewer */
+.stl{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px;margin-bottom:26px}
+.stl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.stl-head h4{margin:0 0 4px}.stl-head p{margin:0;color:var(--muted);font-size:.9rem}
+.stl-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.stl-tabs button{font:inherit;font-size:.85rem;color:#cbd5e1;background:#0b1220;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:.2s}
+.stl-tabs button:hover{border-color:#60a5fa;color:#fff}
+.stl-tabs button.on{background:#f59e0b;border-color:#f59e0b;color:#0b1220;font-weight:600}
+.stl-view{position:relative;height:420px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1e293b,#0b1220 75%);touch-action:none}
+.stl-view canvas{display:block;width:100%;height:100%;cursor:grab}
+.stl-view canvas:active{cursor:grabbing}
+.stl-status{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem;pointer-events:none}
+.stl-status[hidden]{display:none}
+.stl-dl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.stl-dl a{color:#93c5fd;border:1px solid var(--line);border-radius:8px;padding:5px 11px;text-decoration:none}
+.stl-dl a:hover{border-color:#60a5fa;color:#fff}
+.stl-dl a.all{background:rgba(96,165,250,.12)}
+@media(max-width:700px){.stl-view{height:300px}.stl{padding:14px}}
