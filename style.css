@@ -206,3 +206,6 @@ footer a:hover{color:var(--accent)}
   .hud-1{display:none}
   .scroll-cue{display:none}
 }
+
+/* hackathon photo: keep face + check in frame */
+img[src*="hackathon-win"]{object-position:50% 22%}
