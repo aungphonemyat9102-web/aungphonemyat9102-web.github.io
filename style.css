@@ -128,6 +128,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .win{font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(245,158,11,.12);color:var(--accent);border:1px solid rgba(245,158,11,.3)}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
 .gallery.two{grid-template-columns:1.4fr 1fr}
+.gallery.cad{grid-template-columns:1.8fr 1fr}
+.gallery.even{grid-template-columns:1fr 1fr}
+.gallery.solo{grid-template-columns:1fr;max-width:420px}
 .gallery figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b1220;aspect-ratio:4/3;position:relative}
 .gallery figure img{width:100%;height:100%;object-fit:cover}
 .gallery figure img.contain{object-fit:contain;background:#fff}
@@ -198,7 +201,7 @@ footer a:hover{color:var(--accent)}
   .links.open{display:flex}
   .menu-btn{display:block}
   section{padding:70px 0}
-  .cards,.skills,.awards,.gallery,.gallery.two{grid-template-columns:1fr}
+  .cards,.skills,.awards,.gallery,.gallery.two,.gallery.cad,.gallery.even{grid-template-columns:1fr}
   .act{grid-template-columns:1fr}
   .act .pic{height:220px}
   .hero{min-height:auto;padding:70px 0 220px}
