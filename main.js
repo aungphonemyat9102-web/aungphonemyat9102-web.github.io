@@ -11,7 +11,7 @@ document.querySelectorAll('.links a').forEach(a => {
 });
 
 // footer year
-document.querySelectorAll('.yr').forEach(e => e.textContent = new Date().getFullYear());
+document.querySelectorAll('footer .yr').forEach(e => e.textContent = new Date().getFullYear());
 
 // fade-in on scroll
 const io = new IntersectionObserver(es => es.forEach(e => {
