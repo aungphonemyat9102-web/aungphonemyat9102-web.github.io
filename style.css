@@ -105,6 +105,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 
 /* ---------- project cards ---------- */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
 .card:hover{transform:translateY(-6px);border-color:#334155;box-shadow:0 30px 60px -30px rgba(245,158,11,.25)}
 .card.plain:hover{transform:none;border-color:var(--line);box-shadow:none}
@@ -202,7 +203,7 @@ footer a:hover{color:var(--accent)}
   .links.open{display:flex}
   .menu-btn{display:block}
   section{padding:70px 0}
-  .cards,.skills,.awards,.gallery,.gallery.two,.gallery.cad,.gallery.even{grid-template-columns:1fr}
+  .cards,.cards.two,.skills,.awards,.gallery,.gallery.two,.gallery.cad,.gallery.even{grid-template-columns:1fr}
   .act{grid-template-columns:1fr}
   .act .pic{height:220px}
   .hero{min-height:auto;padding:70px 0 220px}
@@ -236,3 +237,62 @@ img[src*="innovation-panel"]{object-position:50% 30%}
 @media(max-width:700px){.stl-view{height:300px}.stl{padding:14px}}
 /* 3D arm: soften the canvas edges so the workbench fades into the page */
 #arm[data-3d]{-webkit-mask-image:radial-gradient(ellipse 60% 80% at 60% 46%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 60% 80% at 60% 46%,#000 55%,transparent 100%);cursor:pointer}
+
+/* ---------- project grid + pop-up details (projects page) ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:44px 0 80px}
+.pgrid .card.wide{grid-column:span 2}
+.pgrid .card .media{aspect-ratio:auto;height:215px}
+.pgrid .card .media img.contain{object-fit:contain;background:#1b1b1b}
+.pgrid .card .body{padding:18px 20px 20px;gap:6px}
+.pgrid .card h2{font-size:1.2rem}
+.pgrid .card:focus-visible,.pbox button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.js body>.wrap>#details{display:none}
+.pbox{color-scheme:dark;margin:auto;width:min(1120px,calc(100vw - 40px));height:min(900px,calc(100dvh - 40px));max-width:none;max-height:none;padding:0;border:1px solid #334155;border-radius:var(--r);background:var(--bg);color:var(--text);overflow:hidden}
+.pbox[open]{display:flex;flex-direction:column}
+.pbox::backdrop{background:rgba(3,5,10,.8);backdrop-filter:blur(6px)}
+.pbox-open{overflow:hidden}
+.pbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.pcount{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.pbtns{display:flex;gap:8px}
+.pbox button{font:inherit;font-size:.88rem;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;min-width:40px;height:40px;padding:0 14px;cursor:pointer}
+.pbox button:hover{border-color:var(--accent);color:var(--accent)}
+.pbox .pclose{padding:0;font-size:1.3rem;line-height:1}
+.pbody{flex:1;overflow:auto;padding:28px;outline:none;overscroll-behavior:contain}
+.pbox .proj{padding:0;border:0;scroll-margin-top:40px}
+.pbox .proj[hidden]{display:none}
+.pbox .reveal{opacity:1;transform:none;transition:none}
+.duo{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;align-items:start}
+.duo .gallery{margin-bottom:0}
+.duo .whr{grid-template-columns:1fr;gap:12px}
+.duo .note{margin-top:12px;font-size:.84rem;color:var(--muted)}
+.duo.half{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gwrap{position:relative;margin-bottom:14px}
+.pbox .gwrap .gallery{display:flex;gap:0;max-width:none;margin:0!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:14px;border:1px solid var(--line)}
+.pbox .gwrap .gallery::-webkit-scrollbar{display:none}
+.pbox .gwrap .gallery figure{flex:0 0 100%;aspect-ratio:1/1!important;scroll-snap-align:start;scroll-snap-stop:always;border:0;border-radius:0}
+.gwrap figcaption{padding-right:70px}
+.pbox .gwrap img.contain{padding:0 66px 34px}
+.pbox .proj-head{grid-template-columns:1fr;gap:14px;margin-bottom:22px}
+.pbox .wins{justify-content:flex-start}
+.pbox .gwrap button{position:absolute;top:50%;transform:translateY(-50%);width:46px;min-width:0;height:46px;padding:0;font-size:1.2rem;line-height:1;color:#111;background:var(--accent);border-color:var(--accent);box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.pbox .gwrap button:hover{color:#111;filter:brightness(1.12)}
+.gwrap .gprev{left:12px}.gwrap .gnext{right:12px}
+.gwrap .gnum{position:absolute;right:12px;bottom:10px;font-family:var(--mono);font-size:.74rem;color:#fff;background:rgba(0,0,0,.6);border-radius:999px;padding:3px 10px}
+@media (max-width:980px){.pgrid{grid-template-columns:repeat(2,1fr)}.pgrid .card.wide:last-child{grid-column:auto}}
+@media (max-width:720px){
+  .pgrid{grid-template-columns:1fr;gap:12px;padding:28px 0 56px}
+  .pgrid .card,.pgrid .card.wide{grid-column:auto;flex-direction:row}
+  .pgrid .card .media{flex:none;width:116px;height:auto;min-height:128px}
+  .pgrid .card .media>*{position:absolute;inset:0}
+  .pgrid .card .label{inset:auto;left:6px;top:6px;font-size:.54rem;padding:3px 6px;letter-spacing:.04em}
+  .pgrid .card .body{padding:14px 16px;gap:4px}
+  .pgrid .card h2{font-size:1.04rem}
+  .pgrid .card p{font-size:.86rem;line-height:1.5}
+  .pgrid .card .kind{font-size:.6rem}
+  .pgrid .card .more{display:none}
+  .pgrid .card h2::after{content:'\00a0\2192';color:var(--accent)}
+  .pbox{width:100vw;height:100dvh;border:0;border-radius:0}
+  .pbar{padding:10px 14px}.pbtns button span{display:none}
+  .pbody{padding:20px 16px 32px}
+  .duo,.duo.half{grid-template-columns:1fr}
+}
